@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikhilesh Kushwaha - Associate DevOps Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: "Clean Earth Tones" - A new professional palette. It uses a light cream background (#faf9f6), a soft charcoal for text (#3c3c3c), and a muted teal for the primary accent color (#5a8d8e). Soft gradients and floating cards are used to add depth and warmth. -->
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #faf9f6;
+            color: #3c3c3c;
+        }
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .skill-tag {
+            transition: all 0.2s ease-in-out;
+        }
+        .experience-card {
+            transition: all 0.3s ease-in-out;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        .experience-card.hidden {
+            transform: scale(0.95);
+            opacity: 0;
+            height: 0;
+            padding: 0;
+            margin: 0;
+            border: 0;
+            overflow: hidden;
+        }
+        .ai-feature-box {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #5a8d8e;
+            color: #fff;
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+            margin-right: 1rem;
+            margin-bottom: 1rem;
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body class="text-[#3c3c3c]">
+
+    <main id="resume-content" class="container mx-auto px-4 py-8 md:py-12 max-w-4xl">
+        <div class="space-y-12">
+            <!-- Header Section -->
+            <header class="p-8 bg-white rounded-2xl shadow-md border border-gray-200 text-center md:text-left">
+                <div class="header-content justify-center md:justify-start">
+                    <div class="logo">NK</div>
+                    <div>
+                        <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Nikhilesh Kushwaha</h1>
+                        <p class="text-xl md:text-2xl text-[#5a8d8e] mt-2">Associate DevOps Engineer</p>
+                    </div>
+                </div>
+                <p class="mt-4 text-gray-600">
+                    Proactive and results-driven DevOps Engineer with hands-on experience in designing, implementing, and managing robust AWS cloud infrastructure to enhance system reliability, scalability, and operational efficiency.
+                </p>
+                <div id="contact-links" class="mt-6 flex justify-center md:justify-start space-x-6">
+                </div>
+                <button id="downloadButton" class="mt-6 w-full md:w-auto bg-[#5a8d8e] text-white font-bold py-2 px-4 rounded-md hover:bg-[#72a5a5] transition-colors shadow-md">Download as PDF</button>
+            </header>
+
+            <!-- About Me Section -->
+            <section id="about-me" class="p-8 bg-white rounded-2xl shadow-md border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">About Me</h2>
+                <p class="text-gray-600">
+                    As a DevOps professional, I am passionate about creating efficient, reliable, and secure software delivery pipelines. My approach is rooted in automation and continuous improvement, and I am always exploring new ways to leverage cloud technology to solve complex infrastructure challenges. My goal is to bridge the gap between development and operations, fostering a culture of collaboration and speed.
+                </p>
+            </section>
+            
+            <!-- Skills Section -->
+            <section id="skills" class="p-8 bg-white rounded-2xl shadow-md border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Technical Skills</h2>
+                <p class="text-gray-600 mb-6">Click on any skill tag to filter the projects below and see where each technology was applied.</p>
+                <div id="skills-container" class="flex flex-wrap justify-center md:justify-start gap-3">
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience" class="p-8 bg-white rounded-2xl shadow-md border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Professional Experience</h2>
+                <p class="text-gray-600 mb-6">The following projects represent key responsibilities and achievements during my time at NTT DATA. Each card details a specific task and the technologies used.</p>
+                <div id="experience-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                </div>
+            </section>
+
+            <!-- Core Competencies Section -->
+            <section id="competencies" class="p-8 bg-white rounded-2xl shadow-md border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Core Competencies</h2>
+                <p class="text-gray-600 mb-6">This chart provides a high-level overview of my experience across key DevOps domains.</p>
+                <div class="chart-container">
+                    <canvas id="competencyChart"></canvas>
+                </div>
+            </section>
+
+            <!-- AI Powered Tools Section -->
+            <section id="ai-features" class="p-8 bg-white rounded-2xl shadow-md border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">AI Powered Tools</h2>
+                <p class="text-gray-600 mb-6">These features use the Gemini API to provide dynamic insights into the resume content.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Job Description Matcher -->
+                    <div class="ai-feature-box">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">✨ Job Description Matcher</h3>
+                        <p class="text-gray-600 mb-4 text-sm">Paste a job description below to see how well my skills and experience match the requirements.</p>
+                        <textarea id="jobDescriptionInput" class="w-full h-32 p-3 text-sm rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#5a8d8e]" placeholder="Paste job description here..."></textarea>
+                        <button id="matchButton" class="mt-4 w-full bg-[#5a8d8e] text-white font-bold py-2 px-4 rounded-md hover:bg-[#72a5a5] transition-colors shadow-md">Analyze Job Description</button>
+                        <div id="matchResult" class="mt-4 p-3 bg-gray-100 border border-gray-200 rounded-md text-sm text-gray-700 hidden"></div>
+                    </div>
+
+                    <!-- Interview Question Generator -->
+                    <div class="ai-feature-box">
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">✨ Interview Question Generator</h3>
+                        <p class="text-gray-600 mb-4 text-sm">Select a skill from the dashboard above and click the button to generate a few potential interview questions.</p>
+                        <button id="generateQuestionsButton" class="w-full bg-[#5a8d8e] text-white font-bold py-2 px-4 rounded-md hover:bg-[#72a5a5] transition-colors shadow-md">Generate Questions for Selected Skill</button>
+                        <div id="questionsResult" class="mt-4 p-3 bg-gray-100 border border-gray-200 rounded-md text-sm text-gray-700 hidden"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Section -->
+            <footer class="text-center md:text-left mt-8 pt-8 border-t border-gray-200 p-8 bg-white rounded-2xl shadow-md">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Education & Certifications</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-gray-600">
+                    <div id="education-info"></div>
+                    <div id="certification-info"></div>
+                </div>
+                <p class="text-sm text-gray-500 mt-8">&copy; 2025 Nikhilesh Kushwaha. All Rights Reserved.</p>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contactLinksData = [
+                { name: 'Email', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>`, url: 'mailto:nikhilesh.kushwaha@example.com' },
+                { name: 'LinkedIn', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>`, url: 'https://linkedin.com/in/nikhileshkushwaha' },
+                { name: 'GitHub', icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github"><path d="M15 22s-4 1-5-3c-2 0-3-4-3-4s-1-3 1-5c-1.49-3-.49-5 2-5a4.2 4.2 0 0 1 1-3.75c0 0 2-1 3 2.5h1c.5 0 1 0 1 0h1c.5-3.5 2-2.5 3-2.5c2 0 3.49 2 2 5c2.49 2 2 6 2 6s-1 4-3 4c-1 4-5 3-5 3"></path><path d="M9 18c-3 1.5-6-2.5-6-2.5"></path></svg>`, url: 'https://github.com/nikhileshkushwaha' }
+            ];
+
+            const skillsData = {
+                'Core AWS': ['EC2', 'S3', 'VPC', 'IAM', 'CloudWatch', 'CloudFormation', 'Auto Scaling', 'ELB', 'RDS', 'Route 53', 'Lambda', 'SNS', 'SQS', 'ECR', 'ECS', 'EKS', 'KMS', 'DynamoDB', 'API Gateway', 'CodePipeline'],
+                'Tools': ['Git', 'Docker', 'AWS CLI', 'Bash', 'Python'],
+                'Concepts': ['VPC Peering', 'NAT Gateway', 'IaC', 'CI/CD', 'MySQL', 'PostgreSQL', 'Azure']
+            };
+
+            const experienceData = [
+                {
+                    title: 'Scalable EC2 Application Hosting',
+                    description: 'Designed and managed scalable AWS EC2 instances, configuring Elastic IPs, expanding storage, and launching from custom AMIs for standardized deployments.',
+                    tags: ['EC2', 'VPC', 'IAM']
+                },
+                {
+                    title: 'Secure VPC Network Engineering',
+                    description: 'Engineered complex VPCs, establishing secure communication between subnets via VPC Peering and configuring NAT Gateways for private resource internet access.',
+                    tags: ['VPC', 'VPC Peering', 'NAT Gateway']
+                },
+                {
+                    title: 'Static Website Hosting & Data Migration',
+                    description: 'Managed Amazon S3 buckets for static website hosting and performed large-scale data migrations securely using the AWS CLI.',
+                    tags: ['S3', 'AWS CLI']
+                },
+                {
+                    title: 'Managed Relational Database Administration',
+                    description: 'Deployed and administered Amazon RDS instances (MySQL/PostgreSQL), implementing robust snapshot and restoration strategies for data recovery.',
+                    tags: ['RDS', 'MySQL', 'PostgreSQL']
+                },
+                {
+                    title: 'High-Performance NoSQL Database Management',
+                    description: 'Built and managed NoSQL databases using AWS DynamoDB, optimizing for high-performance data storage and retrieval for modern applications.',
+                    tags: ['DynamoDB']
+                },
+                {
+                    title: 'High Availability Load Balancing',
+                    description: 'Implemented Application Load Balancers (ALB) to distribute traffic across multiple EC2 instances, ensuring fault tolerance for web applications.',
+                    tags: ['ELB', 'EC2']
+                },
+                {
+                    title: 'Dynamic Infrastructure Scaling',
+                    description: 'Configured and managed Auto Scaling Groups (ASG) to dynamically scale EC2 instances based on demand, optimizing resource utilization and performance.',
+                    tags: ['Auto Scaling', 'EC2', 'CloudWatch']
+                },
+                {
+                    title: 'Automated IaC with CloudFormation',
+                    description: 'Automated infrastructure deployment and management using AWS CloudFormation templates, significantly reducing manual configuration errors.',
+                    tags: ['CloudFormation', 'IaC', 'VPC', 'EC2']
+                },
+                {
+                    title: 'Event-Driven Serverless Processing',
+                    description: 'Developed and deployed AWS Lambda functions for event-driven processing with S3 events, managing deployments efficiently via the AWS CLI.',
+                    tags: ['Lambda', 'S3', 'AWS CLI']
+                },
+                {
+                    title: 'Automated CI/CD Release Pipelines',
+                    description: 'Implemented CI/CD pipelines using AWS CodePipeline to automate software releases from source code commit to deployment, enhancing development velocity.',
+                    tags: ['CodePipeline', 'CI/CD', 'Git', 'S3']
+                },
+                {
+                    title: 'Container Image Management',
+                    description: 'Managed container images by creating and maintaining private repositories in Amazon ECR, ensuring secure and versioned artifact storage.',
+                    tags: ['ECR', 'Docker']
+                },
+                {
+                    title: 'Containerized Application Deployment with ECS',
+                    description: 'Deployed and managed containerized applications using Amazon ECS, ensuring scalable and resilient application environments.',
+                    tags: ['ECS', 'Docker', 'ECR']
+                },
+                {
+                    title: 'Kubernetes Cluster Management with EKS',
+                    description: 'Gained foundational experience in scaling and managing Kubernetes clusters with Amazon EKS for advanced container orchestration needs.',
+                    tags: ['EKS', 'Docker']
+                },
+                {
+                    title: 'Data Encryption & Security with KMS',
+                    description: 'Implemented robust access control by managing EC2 access with S3 role-based permissions and leveraging AWS KMS for data encryption.',
+                    tags: ['KMS', 'IAM', 'S3', 'EC2']
+                },
+                 {
+                    title: 'Proactive Monitoring & Alerting',
+                    description: 'Established comprehensive monitoring with AWS CloudWatch, configuring alarms for proactive incident detection and performance insights.',
+                    tags: ['CloudWatch', 'SNS', 'EC2', 'RDS']
+                },
+                {
+                    title: 'API Management with API Gateway',
+                    description: 'Built and managed RESTful APIs using AWS API Gateway, facilitating secure and scalable communication between frontend and backend services.',
+                    tags: ['API Gateway', 'Lambda', 'IAM']
+                }
+            ];
+            
+            const competencyChartData = {
+                labels: ['Infrastructure', 'Automation & IaC', 'High Availability', 'Containerization', 'Security', 'Monitoring & APIs'],
+                datasets: [{
+                    label: 'Experience Level',
+                    data: [9, 8, 9, 7, 8, 8],
+                    backgroundColor: 'rgba(90, 141, 142, 0.2)',
+                    borderColor: '#5a8d8e',
+                    pointBackgroundColor: '#5a8d8e',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#5a8d8e'
+                }]
+            };
+
+            const educationData = {
+                degree: 'Bachelor of Technology in Computer Science and Engineering',
+                university: 'School of Management Sciences, Lucknow, India',
+                dates: 'Aug 2018 – June 2022'
+            };
+
+            const certificationData = [
+                { name: 'Azure Fundamentals AZ-900', issuer: 'Microsoft' },
+                { name: 'Fortinet Certified Associate (FCA)', issuer: 'Fortinet' },
+                { name: 'DevOps (PW Skills)', issuer: 'PW Skills' }
+            ];
+
+            let activeFilter = null;
+            const fullResumeText = `
+                Associate DevOps Engineer at NTT DATA.
+                Skills: ${JSON.stringify(skillsData)}
+                Experience: ${JSON.stringify(experienceData)}
+                Education: ${JSON.stringify(educationData)}
+                Certifications: ${JSON.stringify(certificationData)}
+            `;
+
+            async function callGeminiApi(prompt) {
+                const resultDiv = document.getElementById('matchResult');
+                const questionsDiv = document.getElementById('questionsResult');
+                
+                try {
+                    let chatHistory = [];
+                    chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+                    const payload = { contents: chatHistory };
+                    const apiKey = "" 
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                    
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    if (result.candidates && result.candidates.length > 0 &&
+                        result.candidates[0].content && result.candidates[0].content.parts &&
+                        result.candidates[0].content.parts.length > 0) {
+                        return result.candidates[0].content.parts[0].text;
+                    } else {
+                        throw new Error('Unexpected API response structure or no content.');
+                    }
+                } catch (error) {
+                    console.error('Error calling Gemini API:', error);
+                    return `Error: Could not get a response. Please try again.`;
+                }
+            }
+            
+            function downloadResume() {
+                const element = document.getElementById('resume-content');
+                const options = {
+                    margin: 10,
+                    filename: 'Resume - Nikhilesh Kushwaha.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                html2pdf().set(options).from(element).save();
+            }
+
+            function populateContactLinks() {
+                const container = document.getElementById('contact-links');
+                container.innerHTML = '';
+                contactLinksData.forEach(link => {
+                    const a = document.createElement('a');
+                    a.href = link.url;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.className = 'text-[#5a8d8e] hover:text-[#72a5a5] transition-colors';
+                    a.innerHTML = `<span class="inline-flex items-center justify-center bg-gray-100 text-gray-800 rounded-full w-10 h-10 text-lg font-bold hover:bg-[#d6e9e9] hover:text-[#5a8d8e] transition-colors">${link.icon}</span>`;
+                    a.setAttribute('aria-label', `Link to ${link.name}`);
+                    container.appendChild(a);
+                });
+            }
+
+            function populateSkills() {
+                const container = document.getElementById('skills-container');
+                container.innerHTML = '';
+                const allSkills = new Set();
+                Object.values(skillsData).flat().forEach(skill => allSkills.add(skill));
+                Array.from(allSkills).sort().forEach(skill => {
+                    const button = document.createElement('button');
+                    button.textContent = skill;
+                    button.dataset.skill = skill;
+                    button.className = 'skill-tag cursor-pointer bg-white text-gray-700 px-3 py-1.5 rounded-full border border-gray-300 hover:bg-[#5a8d8e] hover:text-white hover:border-[#5a8d8e] text-sm shadow-sm';
+                    button.addEventListener('click', () => handleFilterClick(skill));
+                    container.appendChild(button);
+                });
+            }
+
+            function populateExperience() {
+                const container = document.getElementById('experience-container');
+                container.innerHTML = '';
+                experienceData.forEach(exp => {
+                    const card = document.createElement('div');
+                    card.className = 'experience-card bg-white p-6 rounded-xl shadow-sm hover:shadow-lg hover:-translate-y-1 flex flex-col';
+                    card.dataset.tags = exp.tags.join(',');
+
+                    let tagsHtml = exp.tags.map(tag => `<span class="inline-block bg-gray-100 text-gray-800 text-xs font-semibold mr-2 mb-2 px-2.5 py-0.5 rounded-full">${tag}</span>`).join('');
+
+                    card.innerHTML = `
+                        <div class="flex-grow">
+                          <h3 class="text-lg font-bold text-gray-900 mb-2">${exp.title}</h3>
+                          <p class="text-gray-600 mb-4 text-sm">${exp.description}</p>
+                        </div>
+                        <div class="flex flex-wrap mt-auto pt-4 border-t border-gray-100">${tagsHtml}</div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+            
+            function handleFilterClick(skill) {
+                const skillButtons = document.querySelectorAll('.skill-tag');
+                if (activeFilter === skill) {
+                    activeFilter = null;
+                    skillButtons.forEach(btn => btn.classList.remove('bg-[#5a8d8e]', 'text-white', 'border-[#5a8d8e]'));
+                } else {
+                    activeFilter = skill;
+                    skillButtons.forEach(btn => {
+                        if (btn.dataset.skill === skill) {
+                            btn.classList.add('bg-[#5a8d8e]', 'text-white', 'border-[#5a8d8e]');
+                        } else {
+                            btn.classList.remove('bg-[#5a8d8e]', 'text-white', 'border-[#5a8d8e]');
+                        }
+                    });
+                }
+                filterExperience();
+            }
+
+            function filterExperience() {
+                const cards = document.querySelectorAll('.experience-card');
+                cards.forEach(card => {
+                    if (activeFilter === null || card.dataset.tags.includes(activeFilter)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            }
+
+            function renderCompetencyChart() {
+                const ctx = document.getElementById('competencyChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'radar',
+                    data: competencyChartData,
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                angleLines: {
+                                    color: 'rgba(0, 0, 0, 0.1)'
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.1)'
+                                },
+                                pointLabels: {
+                                    font: {
+                                        size: 14,
+                                        family: 'Merriweather, serif'
+                                    },
+                                    color: '#4b5563'
+                                },
+                                ticks: {
+                                    backdropColor: 'transparent',
+                                    stepSize: 2,
+                                    max: 10,
+                                    min: 0
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+
+            function populateFooter() {
+                const educationInfo = document.getElementById('education-info');
+                const certificationInfo = document.getElementById('certification-info');
+
+                // Populate Education
+                educationInfo.innerHTML = `
+                    <div class="mb-4 md:mb-0">
+                        <p class="font-semibold text-gray-900">${educationData.degree}</p>
+                        <p class="text-gray-600">${educationData.university}</p>
+                        <p class="text-sm text-gray-500">${educationData.dates}</p>
+                    </div>
+                `;
+
+                // Populate Certifications
+                const certificationListHtml = certificationData.map(cert => `
+                    <div class="mb-2">
+                        <p class="font-semibold text-gray-900">${cert.name}</p>
+                        <p class="text-sm text-gray-600">${cert.issuer}</p>
+                    </div>
+                `).join('');
+                
+                certificationInfo.innerHTML = `
+                    <div>
+                        ${certificationListHtml}
+                    </div>
+                `;
+            }
+
+            document.getElementById('matchButton').addEventListener('click', async () => {
+                const jobDescription = document.getElementById('jobDescriptionInput').value;
+                const resultDiv = document.getElementById('matchResult');
+                resultDiv.classList.remove('hidden');
+                
+                if (!jobDescription.trim()) {
+                    resultDiv.textContent = 'Please paste a job description to analyze.';
+                    return;
+                }
+                resultDiv.textContent = 'Analyzing job description...';
+
+                const prompt = `You are a career consultant. Analyze the following resume and compare it against the provided job description. Identify which skills and experiences from the resume are most relevant to the job, and provide a brief summary of the match.
+
+                Resume:
+                ${fullResumeText}
+
+                Job Description:
+                ${jobDescription}
+
+                Summary:
+                `;
+                const responseText = await callGeminiApi(prompt);
+                resultDiv.innerHTML = responseText.replace(/\n/g, '<br>');
+            });
+
+            document.getElementById('generateQuestionsButton').addEventListener('click', async () => {
+                const resultDiv = document.getElementById('questionsResult');
+                resultDiv.classList.remove('hidden');
+
+                if (!activeFilter) {
+                    resultDiv.textContent = 'Please select a skill tag from the dashboard above to generate questions.';
+                    return;
+                }
+                resultDiv.textContent = `Generating questions for '${activeFilter}'...`;
+
+                const prompt = `You are a technical interviewer. Based on the following resume, generate 3-5 challenging technical interview questions specifically related to the skill '${activeFilter}'. The questions should be suitable for an Associate DevOps Engineer role.
+                Resume:
+                ${fullResumeText}
+                
+                Questions for the '${activeFilter}' skill:
+                `;
+                const responseText = await callGeminiApi(prompt);
+                resultDiv.innerHTML = responseText.replace(/\n/g, '<br>');
+            });
+
+            document.getElementById('downloadButton').addEventListener('click', () => {
+                const button = document.getElementById('downloadButton');
+                const originalText = button.textContent;
+                button.textContent = 'Generating PDF...';
+                button.disabled = true;
+                setTimeout(() => {
+                    downloadResume();
+                    button.textContent = originalText;
+                    button.disabled = false;
+                }, 500);
+            });
+
+            populateContactLinks();
+            populateSkills();
+            populateExperience();
+            renderCompetencyChart();
+            populateFooter();
+        });
+    </script>
+</body>
+</html>
